@@ -1,0 +1,15 @@
+# Login credentials (backend env)
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=apssword
+
+# Paths (optional overrides)
+DATA_RAW=data/raw/oil_retail_history.csv
+DAILY_DATA=data/daily/new_days.csv
+MODEL_DIR=models
+
+# Business / optimization defaults
+MIN_MARGIN=0.02          # per liter
+MAX_DAILY_CHANGE=0.10    # absolute price change
+MAX_PREMIUM=0.20         # over avg competitor price
+PRICE_SPREAD=0.30        # +/- around avg competitor
+PRICE_STEP=0.01
