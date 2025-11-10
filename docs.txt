@@ -1,0 +1,45 @@
+cd fuel_app
+
+# create virtual environment in .fuel_app_venv/
+python3 -m venv .fuel_app_venv
+
+# activate it
+source .fuel_app_venv/bin/activate
+
+# upgrade pip (optional but recommended)
+pip install --upgrade pip
+
+# install all project deps
+pip install -r requirements.txt
+
+fuel_app/
+├── data/
+│   ├── raw/
+│   │   └── oil_retail_history.csv        # provided dataset
+│   ├── daily/
+│   │   └── new_days.csv                  # appended daily rows (auto-grown)
+│   └── processed/
+│       └── features.parquet              # optional, for speed
+├── models/
+│   ├── model_random_forest.pkl
+│   ├── model_xgboost.pkl
+│   ├── model_linear.pkl
+│   └── metadata.json                     # which model is active, metrics, etc.
+├── src/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── data_pipeline.py
+│   ├── training.py
+│   ├── price_optimizer.py
+│   └── api.py                            # FastAPI app
+├── ui/
+│   └── streamlit_app.py                  # Streamlit frontend
+├── today_example.json                    # from assignment
+├── requirements.txt
+└── .env                                  # ENV with admin login + config
+
+uvicorn src.api:app --reload
+
+streamlit run ui/streamlit_app.py
+
+python -m src.training
